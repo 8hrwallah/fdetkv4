@@ -1,5 +1,5 @@
 // Appended to Scramjet's controller.inject.js (see vite.config.ts). It runs inside
-// every proxied document and works around behaviour in Scramjet 2.0.67-alpha.2.
+// every proxied document and works around compatibility issues observed in proxied sites.
 (function () {
   var controller = typeof $scramjetController === "object" ? $scramjetController : undefined;
   if (!controller || typeof controller.load !== "function" || controller.__snorlaxCompat) return;

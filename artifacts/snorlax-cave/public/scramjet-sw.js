@@ -1,4 +1,4 @@
-importScripts("/controller/controller.sw.js");
+importScripts("/controller/controller.sw.js?v=0.2.0-alpha.1");
 
 function isDevelopmentHost() {
   const hostname = self.location.hostname;

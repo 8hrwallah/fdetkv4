@@ -26,7 +26,7 @@
     ],
     storageKey: "popupAd.v1",
     proxyPrefix: "/scramjet-proxy/",
-    runtimePath: "/assets/js/scramjet-runtime.js?v=shared-runtime-5",
+    runtimePath: "/assets/js/scramjet-runtime.js?v=shared-runtime-6",
   };
 
   var PROXIED_FRAME = 'iframe[src*="/scramjet-proxy/"], iframe[src*="/service/"]';

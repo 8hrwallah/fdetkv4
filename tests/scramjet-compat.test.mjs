@@ -243,8 +243,8 @@ test("history and selector fixes still apply when the blank-frame fix is active"
 
 // The inject script is cached for an hour, so its URL query must change whenever the shim does.
 // When this fails after a shim edit: bump `?v=compat-N` in scramjet-runtime.js, then update both constants.
-const EXPECTED_SHIM_DIGEST = "f13fc61dfbe4"; // first 12 hex chars of sha256(proxy/scramjet-compat.js)
-const EXPECTED_INJECT_VERSION = "compat-5";
+const EXPECTED_SHIM_DIGEST = "fe0739c9ce6f"; // first 12 hex chars of sha256(proxy/scramjet-compat.js)
+const EXPECTED_INJECT_VERSION = "compat-6";
 
 test("injectPath version query is a cache-buster bound to the shim contents", async () => {
   const runtime = await readFile(runtimeUrl, "utf8");
@@ -255,6 +255,33 @@ test("injectPath version query is a cache-buster bound to the shim contents", as
   assert.equal(digest, EXPECTED_SHIM_DIGEST, `scramjet-compat.js changed (digest ${digest}): bump injectPath ?v= in scramjet-runtime.js and update this test`);
   const app = await readFile(new URL("../artifacts/api-server/src/app.ts", import.meta.url), "utf8");
   assert.match(app, /\(assets\|uv\|scramjet\|controller\|libcurl\)[\s\S]*max-age=3600/);
+});
+
+test("installed Scramjet and controller packages use the matched continuous-build versions", async () => {
+  const root = new URL("../artifacts/snorlax-cave/", import.meta.url);
+  const appPackage = JSON.parse(await readFile(new URL("package.json", root), "utf8"));
+  const scramjetPackage = JSON.parse(
+    await readFile(new URL("node_modules/@mercuryworkshop/scramjet/package.json", root), "utf8"),
+  );
+  const controllerPackage = JSON.parse(
+    await readFile(new URL("node_modules/@mercuryworkshop/scramjet-controller/package.json", root), "utf8"),
+  );
+  const controllerApi = await readFile(
+    new URL("node_modules/@mercuryworkshop/scramjet-controller/dist/controller.api.js", root),
+    "utf8",
+  );
+  const runtime = await readFile(new URL("public/assets/js/scramjet-runtime.js", root), "utf8");
+  const serviceWorker = await readFile(new URL("public/scramjet-sw.js", root), "utf8");
+
+  assert.equal(appPackage.dependencies["@mercuryworkshop/scramjet"], "https://github.com/MercuryWorkshop/scramjet/releases/download/latest/mercuryworkshop-scramjet-3.0.0-alpha.1.tgz");
+  assert.equal(appPackage.dependencies["@mercuryworkshop/scramjet-controller"], "https://github.com/MercuryWorkshop/scramjet/releases/download/latest/mercuryworkshop-scramjet-controller-0.2.0-alpha.1.tgz");
+  assert.equal(scramjetPackage.version, "3.0.0-alpha.1");
+  assert.equal(controllerPackage.version, "0.2.0-alpha.1");
+  assert.ok(controllerApi.includes('"3.0.0-alpha.1"'), "controller bundle must enforce the installed Scramjet runtime version");
+  assert.match(runtime, /SCRAMJET_ASSET_VERSION = "3\.0\.0-alpha\.1"/);
+  assert.match(runtime, /CONTROLLER_ASSET_VERSION = "0\.2\.0-alpha\.1"/);
+  assert.match(runtime, /scramjet-sw\.js\?v=scramjet-\$\{SCRAMJET_ASSET_VERSION\}-controller-\$\{CONTROLLER_ASSET_VERSION\}/);
+  assert.match(serviceWorker, /importScripts\("\/controller\/controller\.sw\.js\?v=0\.2\.0-alpha\.1"\)/);
 });
 
 test("built snorlax.inject.js ends with the current shim and the stock inject script is unchanged", async (t) => {

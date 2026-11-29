@@ -1,4 +1,6 @@
 let controllerPromise;
+const SCRAMJET_ASSET_VERSION = "3.0.0-alpha.1";
+const CONTROLLER_ASSET_VERSION = "0.2.0-alpha.1";
 
 // Two defects in the installed libcurl-transport 2.0.5 / libcurl.js 0.7.4 stream (measured with
 // scripts/transport-bench.mjs against the real transport and a real wisp-js server):
@@ -82,13 +84,16 @@ export function getScramjetController() {
   if (controllerPromise) return controllerPromise;
 
   controllerPromise = (async () => {
-    await loadClassicScript("/scramjet/scramjet.js");
-    await loadClassicScript("/controller/controller.api.js");
+    await loadClassicScript(`/scramjet/scramjet.js?v=${SCRAMJET_ASSET_VERSION}`);
+    await loadClassicScript(`/controller/controller.api.js?v=${CONTROLLER_ASSET_VERSION}`);
 
-    const registration = await navigator.serviceWorker.register("/scramjet-sw.js", {
-      scope: "/",
-      updateViaCache: "none",
-    });
+    const registration = await navigator.serviceWorker.register(
+      `/scramjet-sw.js?v=scramjet-${SCRAMJET_ASSET_VERSION}-controller-${CONTROLLER_ASSET_VERSION}`,
+      {
+        scope: "/",
+        updateViaCache: "none",
+      },
+    );
     const serviceWorker = await window.waitForActiveServiceWorker(registration);
     if (!serviceWorker) throw new Error("Scramjet service worker did not activate");
 
@@ -101,9 +106,9 @@ export function getScramjetController() {
       config: {
         ...controllerConfig,
         prefix: "/scramjet-proxy/",
-        scramjetPath: "/scramjet/scramjet.js",
-        injectPath: "/controller/snorlax.inject.js?v=compat-5",
-        wasmPath: "/scramjet/scramjet.wasm",
+        scramjetPath: `/scramjet/scramjet.js?v=${SCRAMJET_ASSET_VERSION}`,
+        injectPath: "/controller/snorlax.inject.js?v=compat-6",
+        wasmPath: `/scramjet/scramjet.wasm?v=${SCRAMJET_ASSET_VERSION}`,
         virtualWasmPath: "scramjet.wasm.js",
       },
     });

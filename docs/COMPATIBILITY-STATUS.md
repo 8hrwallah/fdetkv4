@@ -21,7 +21,7 @@ Baseline checks before this change passed: all nine existing Node tests, workspa
 | Shortcut motion and reduced motion | Partial | Rightward movement was observed and reduced-motion preference held the row stationary; no full browser wrap was observed, while unit tests cover repeatable wrap math |
 | Shortcut layout and responsive overflow | Passed | Browser measured the bar below search, no extra visible controls or Version 2.0 label, and horizontal scrolling at 360px width |
 | Apps catalog search and boot | Passed | Search showed Google and the no-results message; with a saved custom favicon preference, the catalog loaded without the prior null-reference after removal of its redundant Settings-input handler |
-| Scramjet runtime/controller package compatibility | Passed | Installed controller bundle expects Scramjet `2.0.67-alpha.2`, matching installed runtime |
+| Scramjet runtime/controller package compatibility | Passed | Installed controller bundle expects Scramjet `3.0.0-alpha.1`, matching installed runtime |
 | Scramjet runtime, WASM, controller, worker, and libcurl assets | Passed | Production build emits each configured asset; WASM is served with `application/wasm` |
 | UV upstream 500 preservation | Passed | Node regression test |
 | UV binary 206 preservation | Passed | Node regression test |
@@ -39,7 +39,7 @@ Baseline checks before this change passed: all nine existing Node tests, workspa
 
 ## Discord and GeForce NOW routing findings
 
-The home Apps catalog sends Discord through `openLink` → `apps` → `openProxyTarget` → `/portal`. With Scramjet selected, the portal creates a Scramjet controller and `LibcurlClient`; the client connects over `ws:` or `wss:` to the same-origin `/wisp/` endpoint. The root-scoped Scramjet service worker delegates routed requests to the upstream controller. The API server routes `/wisp/` WebSocket upgrades to `wispServer.routeRequest`. Installed versions are Scramjet `2.0.67-alpha.2`, controller `0.0.14`, libcurl transport `2.0.5` / libcurl.js `0.7.4`, and Wisp `0.4.1`.
+The home Apps catalog sends Discord through `openLink` → `apps` → `openProxyTarget` → `/portal`. With Scramjet selected, the portal creates a Scramjet controller and `LibcurlClient`; the client connects over `ws:` or `wss:` to the same-origin `/wisp/` endpoint. The root-scoped Scramjet service worker delegates routed requests to the upstream controller. The API server routes `/wisp/` WebSocket upgrades to `wispServer.routeRequest`. Installed versions are Scramjet `3.0.0-alpha.1`, controller `0.2.0-alpha.1`, libcurl transport `2.0.5` / libcurl.js `0.7.4`, and Wisp `0.4.1`.
 
 GeForce NOW's `play.geforcenow.com` app shortcut uses the standard `openLink` → `openProxyTarget` → `/portal` path with Scramjet selected. The existing direct-navigation exception remains for `nvidia.com` and its subdomains.
 
