@@ -54,18 +54,35 @@ function runFunctions(initialValues = new Map()) {
   return { sandbox, values: initialValues, locations };
 }
 
-test("legacy UV and Google defaults migrate to Scramjet and DuckDuckGo", async () => {
+test("legacy UV and Google preferences migrate to Scramjet and retain Google", async () => {
   const { sandbox, values, locations } = runFunctions(new Map([
     ["proxyEngine", "uv"],
     ["searchEngine", "google"],
   ]));
 
   assert.equal(values.get("proxyEngine"), "scramjet");
-  assert.equal(values.get("searchEngine"), "duckduckgo");
+  assert.equal(values.get("searchEngine"), "google");
   assert.equal(values.get("proxyPreferencesVersion"), PROXY_PREFERENCES_VERSION);
   await sandbox.openProxyTarget("https://example.com");
   assert.equal(values.get("proxyEngine"), "scramjet");
   assert.deepEqual(locations, ["/portal"]);
+});
+
+test("the previous DuckDuckGo defaults migrate to Google without resetting proxy choice", () => {
+  const values = new Map([
+    ["proxyPreferencesVersion", "scramjet-duckduckgo-v1"],
+    ["proxyEngine", "uv"],
+    ["searchEngine", "duckduckgo"],
+  ]);
+  const storage = {
+    getItem: (key) => values.get(key) ?? null,
+    setItem: (key, value) => values.set(key, value),
+  };
+
+  assert.equal(migrateProxyPreferences(storage), true);
+  assert.equal(values.get("proxyEngine"), "uv");
+  assert.equal(values.get("searchEngine"), "google");
+  assert.equal(values.get("proxyPreferencesVersion"), PROXY_PREFERENCES_VERSION);
 });
 
 test("a later UV selection remains effective after the defaults migration", async () => {
@@ -88,18 +105,18 @@ test("a later UV selection remains effective after the defaults migration", asyn
   assert.deepEqual(locations, ["/portal"]);
 });
 
-test("Settings lists Scramjet and DuckDuckGo as the defaults", () => {
+test("Settings lists Scramjet and Google as the defaults", () => {
   const scramjetOption = settingsSource.indexOf('<option value="scramjet">');
   const ultravioletOption = settingsSource.indexOf('<option value="uv">');
-  const duckDuckGoOption = settingsSource.indexOf('<option value="duckduckgo">');
   const googleOption = settingsSource.indexOf('<option value="google">');
+  const duckDuckGoOption = settingsSource.indexOf('<option value="duckduckgo">');
 
   assert.ok(scramjetOption >= 0 && scramjetOption < ultravioletOption);
-  assert.ok(duckDuckGoOption >= 0 && duckDuckGoOption < googleOption);
+  assert.ok(googleOption >= 0 && googleOption < duckDuckGoOption);
 });
 
-test("DuckDuckGo search results bypass a failed proxy startup", () => {
-  assert.match(portalSource, /isDuckDuckGoSearchUrl\(target\.href\)/);
-  assert.match(portalSource, /Search proxy startup failed; opening DuckDuckGo results directly/);
+test("search results bypass a failed proxy startup", () => {
+  assert.match(portalSource, /isSearchUrl\(target\.href\)/);
+  assert.match(portalSource, /Search proxy startup failed; opening results directly/);
   assert.match(portalSource, /window\.location\.assign\(target\.href\)/);
 });

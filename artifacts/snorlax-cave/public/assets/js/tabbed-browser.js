@@ -1,5 +1,5 @@
-import { resolveAddressInput } from "./search.js";
-import { migrateProxyPreferences } from "./proxy-engine.js?v=proxy-defaults-1";
+import { resolveAddressInput } from "./search.js?v=google-defaults-2";
+import { migrateProxyPreferences } from "./proxy-engine.js?v=proxy-defaults-2";
 import { MAX_SHORTCUTS, createShortcutId, loadShortcuts, saveShortcuts, shortcutIconUrl, validateShortcut } from "./tabbed-shortcuts.js?v=1";
 import { getScramjetController } from "./scramjet-runtime.js?v=shared-runtime-6";
 
@@ -52,7 +52,7 @@ export function normalizeWorkspaceSettings(storage) {
   return { mode, theme, accent };
 }
 
-export function resolveWorkspaceAddress(value, searchEngine = "duckduckgo", baseUrl = location.href) {
+export function resolveWorkspaceAddress(value, searchEngine = "google", baseUrl = location.href) {
   const target = resolveAddressInput(value, searchEngine);
   if (!target) return null;
   const url = new URL(target, baseUrl);
@@ -62,7 +62,7 @@ export function resolveWorkspaceAddress(value, searchEngine = "duckduckgo", base
   return url.href;
 }
 
-export function resolveWorkspaceNavigation(value, searchEngine = "duckduckgo", baseUrl = location.href) {
+export function resolveWorkspaceNavigation(value, searchEngine = "google", baseUrl = location.href) {
   const input = String(value ?? "").trim();
   const internalAddress = input.match(/^fdetk:\/\/([^/?#]+)\/?$/i);
   if (input.toLowerCase().startsWith("fdetk://")) {
@@ -803,7 +803,7 @@ export function mountTabbedBrowser() {
   async function navigate(tab, input, { historyMode = "push" } = {}) {
     let resolved;
     try {
-      resolved = resolveWorkspaceNavigation(input, storage.getItem("searchEngine") || "duckduckgo");
+      resolved = resolveWorkspaceNavigation(input, storage.getItem("searchEngine") || "google");
     } catch (error) {
       tab.message.textContent = error instanceof Error ? error.message : "That address could not be opened.";
       tab.message.dataset.state = "error";

@@ -1,5 +1,5 @@
-import { isDuckDuckGoSearchUrl, resolveAddressInput } from "./search.js";
-import { migrateProxyPreferences } from "./proxy-engine.js?v=proxy-defaults-1";
+import { isSearchUrl, resolveAddressInput } from "./search.js?v=google-defaults-2";
+import { migrateProxyPreferences } from "./proxy-engine.js?v=proxy-defaults-2";
 
 migrateProxyPreferences();
 const input = document.getElementById("search");
@@ -30,8 +30,8 @@ async function openProxy(event) {
 
     await window.openProxyTarget(url);
   } catch (error) {
-    if (url && isDuckDuckGoSearchUrl(url)) {
-      console.warn("DuckDuckGo proxy navigation failed; opening results directly.", error);
+    if (url && isSearchUrl(url)) {
+      console.warn("Search proxy navigation failed; opening results directly.", error);
       window.location.assign(url);
       return;
     }

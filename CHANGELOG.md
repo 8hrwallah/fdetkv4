@@ -1,5 +1,8 @@
 # Changelog
 
+- Made Google the default search engine, migrated existing DuckDuckGo defaults once, preserved saved engine choices, and enabled direct search-result fallback when proxy startup fails.
+- Fixed proxy pages hanging in the Vite preview by forwarding Wisp and Bare HTTP/WebSocket traffic to the API server.
+
 - Migrated legacy proxy/search preferences once to Scramjet and DuckDuckGo; preserved future Settings choices and added direct DuckDuckGo fallback when proxy startup fails.
 
 - Updated Scramjet to `3.0.0-alpha.1` and its controller to `0.2.0-alpha.1`; versioned runtime, WASM, controller, and service-worker URLs to avoid stale cached bundles.

@@ -1,8 +1,16 @@
 try {
-    if (localStorage.getItem('proxyPreferencesVersion') !== 'scramjet-duckduckgo-v1') {
+    const preferenceVersion = localStorage.getItem('proxyPreferencesVersion');
+    if (preferenceVersion !== 'scramjet-google-v2') {
+      if (preferenceVersion === 'scramjet-duckduckgo-v1') {
+        const searchEngine = localStorage.getItem('searchEngine');
+        if (searchEngine !== 'google' && searchEngine !== 'brave') {
+          localStorage.setItem('searchEngine', 'google');
+        }
+      } else {
         localStorage.setItem('proxyEngine', 'scramjet');
-        localStorage.setItem('searchEngine', 'duckduckgo');
-        localStorage.setItem('proxyPreferencesVersion', 'scramjet-duckduckgo-v1');
+        localStorage.setItem('searchEngine', 'google');
+      }
+      localStorage.setItem('proxyPreferencesVersion', 'scramjet-google-v2');
     }
 } catch (error) {
     console.warn('Could not migrate proxy defaults:', error);

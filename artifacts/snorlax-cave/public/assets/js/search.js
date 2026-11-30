@@ -5,7 +5,7 @@ const searchUrls = {
 };
 
 export function buildSearchUrl(engine, query) {
-  const baseUrl = Object.hasOwn(searchUrls, engine) ? searchUrls[engine] : searchUrls.duckduckgo;
+  const baseUrl = Object.hasOwn(searchUrls, engine) ? searchUrls[engine] : searchUrls.google;
   const normalizedQuery = String(query ?? "").trim();
   if (!normalizedQuery) throw new Error("Enter a search query");
   return baseUrl + encodeURIComponent(normalizedQuery);
@@ -35,12 +35,16 @@ export function resolveAddressInput(value, engine) {
   return buildSearchUrl(engine, input);
 }
 
-export function isDuckDuckGoSearchUrl(value) {
+export function isSearchUrl(value) {
   try {
     const target = new URL(value);
-    return target.hostname === "duckduckgo.com"
-      && target.pathname === "/"
-      && target.searchParams.has("q");
+    if (!target.searchParams.has("q")) return false;
+
+    return (
+      (target.hostname === "www.google.com" && target.pathname === "/search")
+      || (target.hostname === "duckduckgo.com" && target.pathname === "/")
+      || (target.hostname === "search.brave.com" && target.pathname === "/search")
+    );
   } catch {
     return false;
   }

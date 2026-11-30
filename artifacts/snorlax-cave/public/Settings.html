@@ -14,7 +14,7 @@
   <meta name="sps-bot" content="true">
   <link rel="stylesheet" href="/assets/css/style.css?v=tabbed-workspace-4" />
   <link rel="stylesheet" href="/assets/css/animations.css" />
-  <script src="/assets/js/functions.js?v=proxy-preferences-1"></script>
+  <script src="/assets/js/functions.js?v=proxy-preferences-2"></script>
 </head>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZTCTYH80S1"></script>
@@ -174,13 +174,13 @@
       <h1 class="large">Search Engine</h1>
       <br>
       <select id="searchEngine" class="search-bar" style="width:250px;height:50px;margin:10px;">
+        <option value="google">Google (default)</option>
         <option value="duckduckgo">DuckDuckGo</option>
-        <option value="google">Google</option>
         <option value="brave">Brave</option>
       </select>
       <button onclick="saveSearchEngine()">Save Search Engine</button>
     </div>
-    <script type="module" src="/assets/js/index.js?v=proxy-preferences-1"></script>
+    <script type="module" src="/assets/js/index.js?v=google-defaults-2"></script>
     <script type="module" src="/assets/js/settings-workspace.js?v=tabbed-settings-2"></script>
     <script src="/uv/uv.bundle.js"></script>
     <script src="/uv/uv.config.js"></script>
@@ -189,7 +189,7 @@
         const searchEngine = localStorage.getItem('searchEngine');
         document.getElementById('searchEngine').value = ['google', 'duckduckgo', 'brave'].includes(searchEngine)
           ? searchEngine
-          : 'duckduckgo';
+          : 'google';
         const selectedEngine = localStorage.getItem('proxyEngine');
         document.getElementById('proxyEngine').value = selectedEngine === 'uv' ? 'uv' : 'scramjet';
       }

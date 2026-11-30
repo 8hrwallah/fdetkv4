@@ -109,6 +109,12 @@ if (Number.isNaN(port) || port <= 0) {
   throw new Error(`Invalid PORT value: "${rawPort}"`);
 }
 
+const apiServerTarget = process.env.API_SERVER_URL ?? 'http://127.0.0.1:8080';
+const apiServerProxy = () => ({
+  '/wisp': { target: apiServerTarget, changeOrigin: true, ws: true },
+  '/bare': { target: apiServerTarget, changeOrigin: true, ws: true },
+});
+
 const basePath = process.env.BASE_PATH ?? '/';
 
 export default defineConfig({
@@ -155,6 +161,7 @@ export default defineConfig({
     strictPort: true,
     host: '0.0.0.0',
     allowedHosts: true,
+    proxy: apiServerProxy(),
     fs: {
       strict: true,
     },
@@ -163,5 +170,6 @@ export default defineConfig({
     port,
     host: '0.0.0.0',
     allowedHosts: true,
+    proxy: apiServerProxy(),
   },
 });

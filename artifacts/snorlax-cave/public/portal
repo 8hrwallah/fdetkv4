@@ -13,7 +13,7 @@
   <meta name="sps-bot" content="true">
   <link rel="stylesheet" href="/assets/css/style.css" />
   <link rel="stylesheet" href="/assets/css/animations.css" />
-  <script src="/assets/js/functions.js?v=proxy-preferences-1"></script>
+  <script src="/assets/js/functions.js?v=proxy-preferences-2"></script>
   <script type="module" src="/assets/js/site-title.js?v=site-title-1"></script>
   <script>
     // Custom Background Check

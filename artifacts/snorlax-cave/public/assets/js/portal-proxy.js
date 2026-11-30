@@ -1,5 +1,5 @@
-import { migrateProxyPreferences, resolveProxyEngine } from "./proxy-engine.js?v=proxy-defaults-1";
-import { isDuckDuckGoSearchUrl } from "./search.js";
+import { migrateProxyPreferences, resolveProxyEngine } from "./proxy-engine.js?v=proxy-defaults-2";
+import { isSearchUrl } from "./search.js?v=google-defaults-2";
 import { getScramjetController } from "./scramjet-runtime.js?v=shared-runtime-6";
 
 let frame = document.getElementById("siteurl");
@@ -144,8 +144,8 @@ async function startPortal() {
       await startUltraviolet(target.href);
     }
   } catch (error) {
-    if (isDuckDuckGoSearchUrl(target.href)) {
-      console.warn("Search proxy startup failed; opening DuckDuckGo results directly.", error);
+    if (isSearchUrl(target.href)) {
+      console.warn("Search proxy startup failed; opening results directly.", error);
       window.location.assign(target.href);
       return;
     }
