@@ -1,5 +1,7 @@
 import { isDuckDuckGoSearchUrl, resolveAddressInput } from "./search.js";
+import { migrateProxyPreferences } from "./proxy-engine.js?v=proxy-defaults-1";
 
+migrateProxyPreferences();
 const input = document.getElementById("search");
 const form = input?.closest("form") || document.getElementById("proxy-search-form");
 

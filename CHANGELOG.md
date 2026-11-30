@@ -1,5 +1,7 @@
 # Changelog
 
+- Migrated legacy proxy/search preferences once to Scramjet and DuckDuckGo; preserved future Settings choices and added direct DuckDuckGo fallback when proxy startup fails.
+
 - Updated Scramjet to `3.0.0-alpha.1` and its controller to `0.2.0-alpha.1`; versioned runtime, WASM, controller, and service-worker URLs to avoid stale cached bundles.
 
 - Startup hardening: interface-specific scripts (UV, Casual search, shortcut marquee for Casual; `tabbed-browser.js` for Tabbed) are now injected by an ordered loader (`fdetkLoadScripts`, `async = false`) instead of `document.write`, which Chrome may block and which parsed differently from the original static tags. Ads keep their original `document.write` in Casual.

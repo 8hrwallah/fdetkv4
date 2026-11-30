@@ -1,4 +1,5 @@
 import { resolveAddressInput } from "./search.js";
+import { migrateProxyPreferences } from "./proxy-engine.js?v=proxy-defaults-1";
 import { MAX_SHORTCUTS, createShortcutId, loadShortcuts, saveShortcuts, shortcutIconUrl, validateShortcut } from "./tabbed-shortcuts.js?v=1";
 import { getScramjetController } from "./scramjet-runtime.js?v=shared-runtime-6";
 
@@ -185,6 +186,7 @@ export function mountTabbedBrowser() {
   if (!tabsElement || !pagesElement || !address || !addressForm || !newTabButton) return;
 
   const storage = getLocalStorage();
+  migrateProxyPreferences(storage);
   const shortcuts = loadShortcuts(storage);
   const settings = normalizeWorkspaceSettings(storage);
   document.documentElement.dataset.interfaceMode = settings.mode;

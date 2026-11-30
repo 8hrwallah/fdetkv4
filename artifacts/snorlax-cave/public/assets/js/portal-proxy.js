@@ -1,4 +1,5 @@
-import { resolveProxyEngine } from "./proxy-engine.js";
+import { migrateProxyPreferences, resolveProxyEngine } from "./proxy-engine.js?v=proxy-defaults-1";
+import { isDuckDuckGoSearchUrl } from "./search.js";
 import { getScramjetController } from "./scramjet-runtime.js?v=shared-runtime-6";
 
 let frame = document.getElementById("siteurl");
@@ -122,6 +123,7 @@ async function startScramjet(targetUrl) {
 
 async function startPortal() {
   if (!frame || !status) throw new Error("Proxy page elements are missing");
+  migrateProxyPreferences(localStorage);
   const engine = resolveProxyEngine(localStorage.getItem("proxyEngine"));
   const targetUrl = await getTargetUrl(engine);
 
@@ -135,10 +137,19 @@ async function startPortal() {
     throw new Error("Only HTTP and HTTPS websites can be opened in the proxy");
   }
 
-  if (engine === "scramjet") {
-    await startScramjet(target.href);
-  } else {
-    await startUltraviolet(target.href);
+  try {
+    if (engine === "scramjet") {
+      await startScramjet(target.href);
+    } else {
+      await startUltraviolet(target.href);
+    }
+  } catch (error) {
+    if (isDuckDuckGoSearchUrl(target.href)) {
+      console.warn("Search proxy startup failed; opening DuckDuckGo results directly.", error);
+      window.location.assign(target.href);
+      return;
+    }
+    throw error;
   }
 }
 

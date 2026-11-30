@@ -14,7 +14,7 @@
   <meta name="sps-bot" content="true">
   <link rel="stylesheet" href="/assets/css/style.css?v=tabbed-workspace-4" />
   <link rel="stylesheet" href="/assets/css/animations.css" />
-  <script src="/assets/js/functions.js"></script>
+  <script src="/assets/js/functions.js?v=proxy-preferences-1"></script>
 </head>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZTCTYH80S1"></script>
@@ -165,8 +165,8 @@
       <h1 class="large">Proxy Engine</h1>
       <p>Titan is not available yet; choose Ultraviolet or Scramjet.</p>
       <select id="proxyEngine" class="search-bar" style="width:250px;height:50px;margin:10px;">
+        <option value="scramjet">Scramjet (default)</option>
         <option value="uv">Ultraviolet</option>
-        <option value="scramjet">Scramjet (experimental)</option>
       </select>
       <button onclick="saveProxyEngine()">Save Proxy Engine</button>
       <br>
@@ -174,13 +174,13 @@
       <h1 class="large">Search Engine</h1>
       <br>
       <select id="searchEngine" class="search-bar" style="width:250px;height:50px;margin:10px;">
-        <option value="google">Google</option>
         <option value="duckduckgo">DuckDuckGo</option>
+        <option value="google">Google</option>
         <option value="brave">Brave</option>
       </select>
       <button onclick="saveSearchEngine()">Save Search Engine</button>
     </div>
-    <script type="module" src="/assets/js/index.js"></script>
+    <script type="module" src="/assets/js/index.js?v=proxy-preferences-1"></script>
     <script type="module" src="/assets/js/settings-workspace.js?v=tabbed-settings-2"></script>
     <script src="/uv/uv.bundle.js"></script>
     <script src="/uv/uv.config.js"></script>

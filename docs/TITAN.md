@@ -2,7 +2,7 @@
 
 Titan is **not currently an independent proxy engine**. An earlier implementation only tried UV and then Scramjet during startup; it had no separate request pipeline, URL format, rewriting implementation, service worker, or compatibility tests. That fallback profile has been removed from engine selection so Titan is not presented as an engine or silently routed to another engine.
 
-If a browser still has `proxyEngine=titan` in local storage, the portal reports that Titan is unavailable and asks the user to select UV or Scramjet in Settings. This is intentional and avoids silently changing the selected engine.
+On first use after the Scramjet/DuckDuckGo defaults migration, a legacy `proxyEngine=titan` value is replaced with Scramjet. After that migration, the portal still reports an unsupported Titan selection clearly instead of routing it to another engine.
 
 A real Titan implementation will require its own URL/origin layer, request and response pipeline, HTML/CSS/JavaScript rewriting, worker integration, WebSocket transport, tests, and repeatable benchmarks. No performance or site-compatibility claim is made until those components exist and have been measured.
 

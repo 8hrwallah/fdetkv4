@@ -1,3 +1,13 @@
+try {
+    if (localStorage.getItem('proxyPreferencesVersion') !== 'scramjet-duckduckgo-v1') {
+        localStorage.setItem('proxyEngine', 'scramjet');
+        localStorage.setItem('searchEngine', 'duckduckgo');
+        localStorage.setItem('proxyPreferencesVersion', 'scramjet-duckduckgo-v1');
+    }
+} catch (error) {
+    console.warn('Could not migrate proxy defaults:', error);
+}
+
 function getSelectedProxyEngine() {
     const selected = localStorage.getItem('proxyEngine');
     return selected === 'uv' || selected === 'titan' ? selected : 'scramjet';

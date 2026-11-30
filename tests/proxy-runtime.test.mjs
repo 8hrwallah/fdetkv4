@@ -2,7 +2,10 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import vm from "node:vm";
-import { resolveProxyEngine } from "../artifacts/snorlax-cave/public/assets/js/proxy-engine.js";
+import {
+  PROXY_PREFERENCES_VERSION,
+  resolveProxyEngine,
+} from "../artifacts/snorlax-cave/public/assets/js/proxy-engine.js";
 import {
   APP_SHORTCUTS,
   advanceRightwardScroll,
@@ -221,9 +224,10 @@ test("engine selection never aliases Titan to UV or Scramjet", () => {
   assert.throws(() => resolveProxyEngine("titan"), /not yet an independent proxy engine/);
 });
 
-test("new proxy navigations default to Scramjet and preserve explicit UV", async () => {
-  async function navigate(initialEngine) {
-    const values = new Map(initialEngine ? [["proxyEngine", initialEngine]] : []);
+test("new proxy navigations migrate legacy defaults and preserve choices saved afterward", async () => {
+  async function navigate(initialPreferences = {}, migrated = false) {
+    const values = new Map(Object.entries(initialPreferences));
+    if (migrated) values.set("proxyPreferencesVersion", PROXY_PREFERENCES_VERSION);
     const locations = [];
     const localStorage = {
       getItem: (key) => values.get(key) ?? null,
@@ -253,15 +257,21 @@ test("new proxy navigations default to Scramjet and preserve explicit UV", async
     return { values, locations };
   }
 
-  const defaultNavigation = await navigate(null);
+  const defaultNavigation = await navigate();
   assert.equal(defaultNavigation.values.get("proxyEngine"), "scramjet");
+  assert.equal(defaultNavigation.values.get("searchEngine"), "duckduckgo");
+  assert.equal(defaultNavigation.values.get("proxyPreferencesVersion"), PROXY_PREFERENCES_VERSION);
   assert.deepEqual(defaultNavigation.locations, ["/portal"]);
 
-  const uvNavigation = await navigate("uv");
+  const oldDefaults = await navigate({ proxyEngine: "uv", searchEngine: "google" });
+  assert.equal(oldDefaults.values.get("proxyEngine"), "scramjet");
+  assert.equal(oldDefaults.values.get("searchEngine"), "duckduckgo");
+
+  const uvNavigation = await navigate({ proxyEngine: "uv" }, true);
   assert.equal(uvNavigation.values.get("proxyEngine"), "uv");
   assert.equal(uvNavigation.values.get("encodedUrl"), "encoded:https://example.com/");
 
-  const invalidPreference = await navigate("unknown");
+  const invalidPreference = await navigate({ proxyEngine: "unknown" }, true);
   assert.equal(invalidPreference.values.get("proxyEngine"), "scramjet");
 });
 
